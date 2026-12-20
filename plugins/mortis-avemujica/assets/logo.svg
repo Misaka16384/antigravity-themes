@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Mortis Ave Mujica Theme Logo">
+  <defs>
+    <!-- Deep velvet obsidian-crimson gothic backdrop -->
+    <radialGradient id="bgVelvet" cx="42%" cy="32%" r="76%">
+      <stop offset="0%"   stop-color="#2e0d18"/>
+      <stop offset="52%"  stop-color="#14070c"/>
+      <stop offset="100%" stop-color="#080406"/>
+    </radialGradient>
+
+    <!-- Crimson-to-antique-gold bevel rim (reads crisp on both Dark and Light cards) -->
+    <linearGradient id="gothRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#ff6b86"/>
+      <stop offset="38%"  stop-color="#d42042"/>
+      <stop offset="72%"  stop-color="#f5c67a"/>
+      <stop offset="100%" stop-color="#a2e8c4"/>
+    </linearGradient>
+
+    <!-- Liquid-glass upper sheen -->
+    <linearGradient id="glassTop" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="46%"  stop-color="#ff9eb0" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Crimson stage spotlight aura -->
+    <radialGradient id="crimsonAura" cx="50%" cy="56%" r="48%">
+      <stop offset="0%"   stop-color="#ff3358" stop-opacity="0.48"/>
+      <stop offset="58%"  stop-color="#8a0e26" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#080406" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Crescent moon / Mortis duality metallic gradient (pale Mutsumi mint -> amber gold -> crimson) -->
+    <linearGradient id="dualityGrad" x1="15%" y1="15%" x2="85%" y2="90%">
+      <stop offset="0%"   stop-color="#d6f5e5"/>
+      <stop offset="42%"  stop-color="#f8d28e"/>
+      <stop offset="78%"  stop-color="#ff5270"/>
+      <stop offset="100%" stop-color="#b81636"/>
+    </linearGradient>
+
+    <!-- Marionette golden string sheen -->
+    <linearGradient id="stringGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#ffe2a8" stop-opacity="0.88"/>
+      <stop offset="60%"  stop-color="#f5b864" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#ff4c6a" stop-opacity="0.12"/>
+    </linearGradient>
+
+    <!-- Center crimson jewel halo -->
+    <radialGradient id="jewelGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#fff4f6" stop-opacity="0.96"/>
+      <stop offset="36%"  stop-color="#ff5474" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#ff2e55" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="clipSq">
+      <rect x="28" y="28" width="200" height="200" rx="46"/>
+    </clipPath>
+  </defs>
+
+  <!-- Crisp dark outer shell for universal contrast -->
+  <rect x="26" y="26" width="204" height="204" rx="48" fill="#080406"/>
+
+  <g clip-path="url(#clipSq)">
+    <rect x="28" y="28" width="200" height="200" fill="url(#bgVelvet)"/>
+    <rect x="28" y="28" width="200" height="200" fill="url(#crimsonAura)"/>
+
+    <!-- Delicate hanging marionette threads descending from top stage grid -->
+    <g stroke="url(#stringGold)" stroke-width="1.35" fill="none">
+      <line x1="92"  y1="28" x2="106" y2="124"/>
+      <line x1="128" y1="28" x2="128" y2="112"/>
+      <line x1="164" y1="28" x2="150" y2="124"/>
+      <path d="M 52 178 Q 128 148 204 178" stroke-opacity="0.42" stroke-width="1.2"/>
+    </g>
+
+    <!-- Gothic Crescent Moon cradling the Mortis 'M' / Rose-Cross Crest -->
+    <path d="M 158 64 A 64 64 0 1 0 184 168 A 50 50 0 1 1 158 64 Z"
+          fill="url(#dualityGrad)" fill-opacity="0.92"/>
+
+    <!-- Stylized Gothic 'M' / Marionette Masquerade Wings -->
+    <path d="M 76 176 L 96 106 L 128 144 L 160 106 L 180 176"
+          fill="none" stroke="#ff5c77" stroke-opacity="0.28" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 76 176 L 96 106 L 128 144 L 160 106 L 180 176"
+          fill="none" stroke="url(#dualityGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 76 176 L 96 106 L 128 144 L 160 106 L 180 176"
+          fill="none" stroke="#fff2f5" stroke-opacity="0.82" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Central Crimson-Gold 4-pointed Gothic Star / Rose Jewel -->
+    <g transform="translate(128 100)">
+      <circle cx="0" cy="0" r="24" fill="url(#jewelGlow)"/>
+      <path d="M 0 -22 C 2.2 -5, 5 -2.2, 16 0 C 5 2.2, 2.2 5, 0 22 C -2.2 5, -5 2.2, -16 0 C -5 -2.2, -2.2 -5, 0 -22 Z" fill="#fff7f9"/>
+      <path d="M 0 -13 C 1.2 -3, 3 -1.2, 9 0 C 3 1.2, 1.2 3, 0 13 C -1.2 3, -3 1.2, -9 0 C -3 -1.2, -1.2 -3, 0 -13 Z" fill="#ff5474" fill-opacity="0.72"/>
+    </g>
+
+    <!-- Subtle Mutsumi pale-mint dust glints -->
+    <circle cx="70" cy="82" r="2.0" fill="#bcecd4" fill-opacity="0.88"/>
+    <circle cx="188" cy="86" r="1.6" fill="#ffd998" fill-opacity="0.82"/>
+    <circle cx="128" cy="182" r="2.2" fill="#ff748e" fill-opacity="0.85"/>
+
+    <!-- Liquid-glass upper reflection meniscus -->
+    <path d="M 32 74 C 32 46, 52 32, 82 32 L 174 32 C 204 32, 224 46, 224 74 C 194 94, 152 84, 118 92 C 78 101, 52 96, 32 74 Z"
+          fill="url(#glassTop)"/>
+  </g>
+
+  <!-- Crisp crimson-gold glass bevel stroke -->
+  <rect x="28" y="28" width="200" height="200" rx="46" fill="none" stroke="url(#gothRim)" stroke-width="3.5"/>
+  <rect x="33" y="33" width="190" height="190" rx="41" fill="none" stroke="#ffffff" stroke-opacity="0.20" stroke-width="1.2"/>
+</svg>

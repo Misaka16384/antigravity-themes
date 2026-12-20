@@ -1,0 +1,67 @@
+{
+  "id": "mortis-light",
+  "label": "Mortis",
+  "mode": "light",
+  "seeds": {
+    // Core seeds (opaque #rrggbb) — exact #ccd5df winter sky-mist left-edge match + obsidian-navy ink + Mutsumi sage-pine accent
+    "background": "#ccd5df",
+    "foreground": "#0e1623",
+    "primary": "#195e4d",
+    "primaryForeground": "#f7fcfb",
+    "codeForeground": "#134f41",
+
+    // Extra seeds (#rrggbbaa) — seamless #ccd5dfd9 sky-mist sidebar (85%) + 53% frosted snow crystal liquid-glass cards
+    "sidebar": "#ccd5dfd9",
+    "card": "#f4f8fc87",
+    "homeGlow": "#b8d0e84d",
+    "border": "#1b2b442b",
+    "cardBorder": "#1f324d5c",
+    "link": "#1e4f88",
+    "success": "#14614a",
+    "warning": "#7e4904",
+    "error": "#a6283f",
+
+    // Strong contrast overrides (92% frosted sky-mist sidebar + 82% frosted snow glass cards)
+    "sidebarStrong": "#d5dee8eb",
+    "cardStrong": "#ffffffd1",
+    "borderStrong": "#1d2d4452",
+    "cardBorderStrong": "#1d2d4478"
+  },
+  "syntax": {
+    "comment": "#394a62",
+    "punctuation": "#36465e",
+    "property": "#1b4a7e",
+    "deleted": "#a6283f",
+    "inserted": "#145e47",
+    "tag": "#18614e",
+    "constant": "#7e4606",
+    "number": "#7f4706",
+    "string": "#145944",
+    "attrName": "#563880",
+    "builtin": "#1a4d84",
+    "operator": "#324561",
+    "variable": "#0f1724",
+    "attrValue": "#165e49",
+    "keyword": "#1d4b8a",
+    "function": "#23558f",
+    "className": "#583684",
+    "regex": "#7c4916"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-light.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-light.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-light.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

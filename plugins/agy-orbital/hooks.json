@@ -1,0 +1,30 @@
+{
+  "agy-pet-state": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./scripts/pet-hook.mjs",
+        "timeout": 5
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./scripts/pet-hook.mjs",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./scripts/pet-hook.mjs",
+        "timeout": 5
+      }
+    ]
+  }
+}

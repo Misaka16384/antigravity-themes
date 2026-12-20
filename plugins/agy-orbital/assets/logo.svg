@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Agy Orbital Theme Logo">
+  <defs>
+    <!-- Deep orbital glass backdrop -->
+    <radialGradient id="bgOrb" cx="38%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#19284a"/>
+      <stop offset="52%" stop-color="#0d152a"/>
+      <stop offset="100%" stop-color="#070b15"/>
+    </radialGradient>
+
+    <!-- Prismatic outer bevel matching Agy's Mobius arch -->
+    <linearGradient id="prismRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8ce0ff"/>
+      <stop offset="34%" stop-color="#bfa3ff"/>
+      <stop offset="68%" stop-color="#ffd089"/>
+      <stop offset="100%" stop-color="#ff8fb6"/>
+    </linearGradient>
+
+    <!-- Liquid-glass top specular sheen -->
+    <linearGradient id="glassSheen" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#9ad8ff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Planetary horizon atmospheric glow -->
+    <radialGradient id="horizonGlow" cx="50%" cy="86%" r="55%">
+      <stop offset="0%" stop-color="#74cfff" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#6084e6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#090d18" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Luminous Mobius 'A' arch gradient -->
+    <linearGradient id="archGrad" x1="15%" y1="90%" x2="88%" y2="12%">
+      <stop offset="0%" stop-color="#58b8ff"/>
+      <stop offset="36%" stop-color="#b99dff"/>
+      <stop offset="68%" stop-color="#ff9ac0"/>
+      <stop offset="100%" stop-color="#ffd58c"/>
+    </linearGradient>
+
+    <!-- Inner plasma highlight along arch -->
+    <linearGradient id="archCore" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a8e8ff" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#ffe2a6" stop-opacity="0.92"/>
+    </linearGradient>
+
+    <!-- Cat-ear crest metallic lavender-indigo gradient -->
+    <linearGradient id="earGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c4b2ff" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#5a94e8" stop-opacity="0.55"/>
+    </linearGradient>
+
+    <!-- Soft ambient glow for focal star -->
+    <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#8ae0ff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#6cc8ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="badgeClip">
+      <rect x="28" y="28" width="200" height="200" rx="46"/>
+    </clipPath>
+  </defs>
+
+  <!-- Crisp outer halo ring (keeps contrast clean on both dark and light UI surfaces) -->
+  <rect x="26" y="26" width="204" height="204" rx="48" fill="#070b15"/>
+
+  <g clip-path="url(#badgeClip)">
+    <!-- Deep orbital backdrop -->
+    <rect x="28" y="28" width="200" height="200" fill="url(#bgOrb)"/>
+    <!-- Atmospheric horizon glow -->
+    <rect x="28" y="28" width="200" height="200" fill="url(#horizonGlow)"/>
+
+    <!-- Subtle curved planet horizon rim -->
+    <path d="M 16 176 Q 128 136 240 176" fill="none" stroke="#8ad8ff" stroke-opacity="0.34" stroke-width="2.5"/>
+    <path d="M 16 180 Q 128 142 240 180" fill="none" stroke="#c8ecff" stroke-opacity="0.14" stroke-width="7"/>
+
+    <!-- Background constellation pinpoints -->
+    <circle cx="64" cy="70" r="1.6" fill="#d8eeff" fill-opacity="0.82"/>
+    <circle cx="88" cy="54" r="1.2" fill="#c7b5ff" fill-opacity="0.7"/>
+    <circle cx="192" cy="112" r="1.5" fill="#ffd99a" fill-opacity="0.78"/>
+    <circle cx="62" cy="144" r="1.3" fill="#8cd8ff" fill-opacity="0.68"/>
+    <circle cx="196" cy="64" r="1.2" fill="#e6f2ff" fill-opacity="0.65"/>
+
+    <!-- Stylized Agy cat-ear orbital crest framing the upper sky -->
+    <path d="M 68 106 L 80 62 L 106 86" fill="none" stroke="url(#earGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+    <path d="M 188 106 L 176 62 L 150 86" fill="none" stroke="url(#earGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+
+    <!-- Antigravity Mobius 'A' orbital arch (outer glow ribbon) -->
+    <path d="M 68 190 C 90 142, 108 82, 128 74 C 148 66, 166 138, 188 190"
+          fill="none" stroke="url(#archGrad)" stroke-width="22" stroke-linecap="round" stroke-opacity="0.22"/>
+    <!-- Main sculpted Mobius arch ribbon -->
+    <path d="M 68 190 C 90 142, 108 82, 128 74 C 148 66, 166 138, 188 190"
+          fill="none" stroke="url(#archGrad)" stroke-width="11.5" stroke-linecap="round"/>
+    <!-- Swirling orbital crossbar / singularity ring -->
+    <path d="M 62 152 C 92 128, 164 128, 194 152 C 166 168, 114 162, 92 146"
+          fill="none" stroke="url(#archGrad)" stroke-width="5.5" stroke-linecap="round" stroke-opacity="0.92"/>
+    <!-- Razor-bright inner plasma filament -->
+    <path d="M 73 186 C 94 142, 110 86, 128 78 C 146 70, 163 138, 183 186"
+          fill="none" stroke="url(#archCore)" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- Agy's signature tilted 4-pointed diamond star hairpin glint -->
+    <g transform="translate(166 80) rotate(-18)">
+      <circle cx="0" cy="0" r="24" fill="url(#starHalo)"/>
+      <path d="M 0 -22 C 2 -5, 5 -2, 18 0 C 5 2, 2 5, 0 22 C -2 5, -5 2, -18 0 C -5 -2, -2 -5, 0 -22 Z" fill="#ffffff"/>
+      <path d="M 0 -14 C 1.2 -3, 3 -1.2, 11 0 C 3 1.2, 1.2 3, 0 14 C -1.2 3, -3 1.2, -11 0 C -3 -1.2, -1.2 -3, 0 -14 Z" fill="#8ee3ff" fill-opacity="0.65"/>
+    </g>
+
+    <!-- Liquid-glass curved upper reflection meniscus -->
+    <path d="M 32 74 C 32 46, 52 32, 82 32 L 174 32 C 204 32, 224 46, 224 74 C 194 94, 152 84, 118 92 C 78 101, 52 96, 32 74 Z"
+          fill="url(#glassSheen)"/>
+  </g>
+
+  <!-- Crisp prismatic glass bevel stroke -->
+  <rect x="28" y="28" width="200" height="200" rx="46" fill="none" stroke="url(#prismRim)" stroke-width="3.5"/>
+  <!-- Inner specular hairline -->
+  <rect x="33" y="33" width="190" height="190" rx="41" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.2"/>
+</svg>

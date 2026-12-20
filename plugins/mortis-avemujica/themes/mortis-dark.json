@@ -1,0 +1,67 @@
+{
+  "id": "mortis-dark",
+  "label": "Mortis",
+  "mode": "dark",
+  "seeds": {
+    // Core seeds (opaque #rrggbb) — exact #350709 Ave Mujica velvet crimson curtain match + porcelain moonlight
+    "background": "#350709",
+    "foreground": "#faf0f2",
+    "primary": "#ff6380",
+    "primaryForeground": "#1a0307",
+    "codeForeground": "#ffb8c6",
+
+    // Extra seeds (#rrggbbaa) — zero-seam #350709d9 crimson glass sidebar (85%) + 49% warm crimson liquid-glass cards
+    "sidebar": "#350709d9",
+    "card": "#3d080c7d",
+    "homeGlow": "#ff3b5e4d",
+    "border": "#ffa3b538",
+    "cardBorder": "#ffc4d0a6",
+    "link": "#ff96aa",
+    "success": "#8ef0c2",
+    "warning": "#ffd080",
+    "error": "#ff8298",
+
+    // Strong contrast overrides (92% smoked sidebar + 82% frosted crimson glass cards)
+    "sidebarStrong": "#2b0608eb",
+    "cardStrong": "#310609d1",
+    "borderStrong": "#ffbcc866",
+    "cardBorderStrong": "#ffe0e6b3"
+  },
+  "syntax": {
+    "comment": "#c2a1ab",
+    "punctuation": "#dcc2ca",
+    "property": "#ffc2cf",
+    "deleted": "#ff7d93",
+    "inserted": "#8ef0c2",
+    "tag": "#ff99ad",
+    "constant": "#ffc97a",
+    "number": "#ffe4a3",
+    "string": "#a8f0cd",
+    "attrName": "#efbfff",
+    "builtin": "#ffa8bc",
+    "operator": "#f0b3c2",
+    "variable": "#faf0f2",
+    "attrValue": "#bdf5da",
+    "keyword": "#ff8ca3",
+    "function": "#ffe094",
+    "className": "#e8c2ff",
+    "regex": "#ffb8a3"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-dark.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-dark.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-dark.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

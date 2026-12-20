@@ -1,0 +1,49 @@
+# License & Third-Party Asset Notice
+
+## 1. Original Code, Theme JSONs, Scripts & Packaging — MIT License
+
+Copyright (c) 2026 Misaka16384
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Scope of the MIT License above:
+- Theme seed & syntax definitions (`themes/*.json`)
+- Plugin manifests (`plugin.json`), hook manifests (`hooks.json`), and hook runner scripts (`scripts/pet-hook.mjs`)
+- Vector workstation furniture, desk props, CSS animation markup, and installer scripts (`install.ps1`, `install.sh`)
+
+---
+
+## 2. Embedded Pixel Sprites & Fan-Art Wallpapers — Non-Commercial Attribution
+
+The MIT License does **not** apply to the third-party pixel character sprites or fan-art wallpaper illustrations embedded in `assets/*.webp`, `assets/*.svg`, `assets/states/*.svg`, or `previews/*`. All character, artwork, and sprite rights remain strictly with their original creators and respective IP holders, and are shared here solely for **personal, non-commercial** desktop customization:
+
+- **Pixel Gemini-chan Sprites (`agy-orbital`)**: Licensed under **CC BY-NC-SA 4.0**
+  - Sprite asset: [yiqiangchen2026/pixel-ai-chan](https://github.com/yiqiangchen2026/pixel-ai-chan) (`characters/10_gemini_chan`)
+  - Original character design: [ZipZipPipe（胖次狐）](https://space.bilibili.com/4168597) via [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets)
+  - Pixel pipeline & mannequins: [cayden970207/nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft) (CC0 1.0 / MIT)
+- **Chibi Mutsumi / Mortis Sprites (`mortis-avemujica`)**: Non-commercial fan-art
+  - Source gallery: [legeling/awesome-codex-pet](https://github.com/legeling/awesome-codex-pet)
+  - Dark mode gothic Mortis (`pets/wakaba-mutsumi--carambola`) by **Carambola**
+  - Light mode sailor uniform Mutsumi (`pets/wakaba-mutsumi--st0ff3l`) by **St0ff3l**
+- **Fan-Art Wallpapers**:
+  - Ave Mujica Mortis crimson theater fan-art (Danbooru `#10271863`)
+  - Winter rooftop Wakaba Mutsumi fan-art
+  - Agy orbital singularity fan-art
+
+**Takedown Notice / 版权移除声明**: If you are an original artist or rights holder and would like any artwork or sprite removed from this repository, please open a GitHub issue or contact `@Misaka16384` and it will be removed promptly.

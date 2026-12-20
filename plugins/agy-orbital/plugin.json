@@ -1,0 +1,18 @@
+{
+  "name": "agy-orbital",
+  "displayName": "Agy Orbital",
+  "version": "2.0.0",
+  "description": "Dark cosmic liquid-glass UI theme crafted from Agy's orbital singularity artwork — native 2K QHD 16-frame layered animated WebP wallpapers (static A-ring, gentle layered hair sway, 42 twinkling stars, zero-gradient uniform chat contrast), seam-matched orbital-navy sidebar, Normal ~48% liquid-glass vs Strong 82% smoked-glass modes, and live hooks.json seated typing & starry-mug sipping Pixel Gemini-chan desk pet.",
+  "author": {
+    "name": "Misaka16384",
+    "url": "https://github.com/Misaka16384"
+  },
+  "homepage": "https://github.com/Misaka16384/antigravity-themes",
+  "repository": "https://github.com/Misaka16384/antigravity-themes",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Adjust the transparency or glass glow of the Agy Orbital theme",
+    "Create a companion Light mode preset for the Agy Orbital theme",
+    "Tune the syntax highlighting colors in Agy Orbital for better focus"
+  ]
+}

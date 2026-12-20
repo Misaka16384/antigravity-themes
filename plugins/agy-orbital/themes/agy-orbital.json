@@ -1,0 +1,67 @@
+{
+  "id": "agy-orbital",
+  "label": "Agy Orbital",
+  "mode": "dark",
+  "seeds": {
+    // Core seeds (opaque #rrggbb) — exact #0f131c orbital deep-navy left-edge match + horizon ice-cyan & starlight highlights
+    "background": "#0f131c",
+    "foreground": "#eaf0fc",
+    "primary": "#6cc8ff",
+    "primaryForeground": "#06111e",
+    "codeForeground": "#a8ddff",
+
+    // Extra seeds (#rrggbbaa) — seamless #0f131cd9 orbital deep-navy glass sidebar (85%) + 48% cosmic sapphire liquid-glass cards
+    "sidebar": "#0f131cd9",
+    "card": "#15223d7a",
+    "homeGlow": "#7cd4ff42",
+    "border": "#a8d8ff38",
+    "cardBorder": "#dff4ffa8",
+    "link": "#7fd4ff",
+    "success": "#5ee6b8",
+    "warning": "#f7be72",
+    "error": "#ff7f9f",
+
+    // Strong contrast overrides (92% deep-space glass sidebar + 82% smoked sapphire glass cards)
+    "sidebarStrong": "#0c1018eb",
+    "cardStrong": "#0e1422d1",
+    "borderStrong": "#b8deff61",
+    "cardBorderStrong": "#e0f4ff99"
+  },
+  "syntax": {
+    "comment": "#93a8cf",
+    "punctuation": "#9cb3d9",
+    "property": "#8cd2ff",
+    "deleted": "#ff7f9f",
+    "inserted": "#64e8bb",
+    "tag": "#ff92b4",
+    "constant": "#f6b874",
+    "number": "#ffd185",
+    "string": "#7de9cb",
+    "attrName": "#c6aaff",
+    "builtin": "#6ed5ff",
+    "operator": "#88bbf5",
+    "variable": "#e5eeff",
+    "attrValue": "#8eebcf",
+    "keyword": "#baa0ff",
+    "function": "#72caff",
+    "className": "#ffd08e",
+    "regex": "#f6a4d8"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-dark.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-dark.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-dark.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}
