@@ -4,6 +4,21 @@ Curated **2K QHD** animated liquid-glass theme plugins for **Google Antigravity*
 
 精选 **Google Antigravity** 2K QHD 动态液态玻璃主题插件合集：分层无背景拖拽动态发丝、零渐变均匀聊天护眼对比度、边栏与壁纸无缝一体化配色、普通液态玻璃 / 高对比烟熏玻璃双模式，以及由 `hooks.json` 实时驱动的**坐姿敲代码 / 喝茶摸鱼**桌面小宠物。
 
+<p align="center">
+  <a href="https://github.com/Misaka16384/antigravity-themes/releases/download/v2.0.0/antigravity-themes-promo-1080p60.mp4">
+    <img src="previews/showcase-demo.webp" alt="Antigravity Themes v2.0 — 25s Animated Showcase" width="100%" />
+  </a>
+  <br />
+  <sub>
+    🎬 <strong>25s Animated Showcase</strong> ·
+    <a href="https://github.com/Misaka16384/antigravity-themes/releases/download/v2.0.0/antigravity-themes-promo-1080p60.mp4">
+      ▶ Download Full 1080p @ 60fps MP4 with Original Stereo Soundtrack (16.9 MiB)
+    </a>
+    ·
+    <a href="https://github.com/Misaka16384/antigravity-themes/releases/tag/v2.0.0">Release v2.0.0</a>
+  </sub>
+</p>
+
 ---
 
 ## Previews / 效果预览
