@@ -1,10 +1,29 @@
 {
   "mortis-pet-state": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./scripts/pet-hook.mjs",
+        "timeout": 2
+      }
+    ],
     "PreInvocation": [
       {
         "type": "command",
         "command": "node ./scripts/pet-hook.mjs",
-        "timeout": 5
+        "timeout": 2
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./scripts/pet-hook.mjs",
+            "timeout": 2
+          }
+        ]
       }
     ],
     "PostToolUse": [
@@ -14,16 +33,23 @@
           {
             "type": "command",
             "command": "node ./scripts/pet-hook.mjs",
-            "timeout": 5
+            "timeout": 2
           }
         ]
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "node ./scripts/pet-hook.mjs",
+        "timeout": 2
       }
     ],
     "Stop": [
       {
         "type": "command",
         "command": "node ./scripts/pet-hook.mjs",
-        "timeout": 5
+        "timeout": 2
       }
     ]
   }

@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN" data-variant="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mortis Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/preload.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Liquid-Glass Header -->
+    <header class="top-bar glass-surface">
+      <div class="brand">
+        <img id="brand-logo" class="brand-logo" src="/assets/logo.svg" alt="Mortis Crest" width="28" height="28">
+        <div class="brand-meta">
+          <h1 class="brand-title" data-i18n="appTitle">Mortis Studio</h1>
+          <span id="brand-subtitle" class="brand-subtitle" data-i18n="modeDark">Mortis 暗夜</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-variant" class="icon-pill" type="button" aria-label="Switch theme mode">
+          <span id="variant-icon" aria-hidden="true">🌙</span>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
+        </div>
+        <button id="btn-sfx" class="icon-pill" type="button" aria-pressed="true" aria-label="Toggle sound">
+          <span id="sfx-icon" aria-hidden="true">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3-Tab Segmented Navigation -->
+    <nav class="tab-bar glass-surface" role="tablist" aria-label="Mortis Studio Tabs">
+      <button id="tab-btn-companion" class="tab-btn" type="button" role="tab" data-tab="companion" aria-selected="true" aria-controls="panel-companion">
+        <span class="tab-glyph" aria-hidden="true">✦</span>
+        <span data-i18n="tabCompanion">陪伴互动</span>
+      </button>
+      <button id="tab-btn-telemetry" class="tab-btn" type="button" role="tab" data-tab="telemetry" aria-selected="false" aria-controls="panel-telemetry">
+        <span class="tab-glyph" aria-hidden="true">◈</span>
+        <span data-i18n="tabTelemetry">额度与监控</span>
+      </button>
+      <button id="tab-btn-theme" class="tab-btn" type="button" role="tab" data-tab="theme" aria-selected="false" aria-controls="panel-theme">
+        <span class="tab-glyph" aria-hidden="true">❖</span>
+        <span data-i18n="tabTheme">主题工坊</span>
+      </button>
+    </nav>
+
+    <!-- Toast feedback banner -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- TAB 1: Interactive Companion -->
+    <main id="panel-companion" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-companion">
+      <!-- Animated Character Stage -->
+      <section class="stage-card glass-surface">
+        <canvas id="ambient-canvas" class="stage-canvas ambient-canvas" aria-hidden="true"></canvas>
+
+        <div id="speech-bubble" class="speech-bubble" role="button" tabindex="0" aria-live="polite" hidden>
+          <span id="speech-text" class="speech-text"></span>
+          <span class="speech-tail" aria-hidden="true"></span>
+        </div>
+
+        <div id="stage-hit" class="stage-hit" role="button" tabindex="0" aria-label="Pet Mortis">
+          <div id="pet-frame" class="pet-frame">
+            <img id="pet-img" class="pet-img" alt="Mortis Companion" draggable="false">
+          </div>
+          <div id="burst-layer" class="burst-layer" aria-hidden="true"></div>
+        </div>
+
+        <canvas id="toy-canvas" class="stage-canvas toy-canvas" aria-hidden="true"></canvas>
+
+        <div class="stage-hud">
+          <div class="stage-status-row">
+            <span id="stage-status-pill" class="status-pill">
+              <span id="stage-dot" class="status-dot"></span>
+              <span id="stage-status-text">自动 · 品茶休憩</span>
+            </span>
+            <span id="composer-hidden-pill" class="mini-badge warn" data-i18n="composerHiddenBadge" hidden>桌宠已隐藏</span>
+            <span id="pet-counter-pill" class="pet-counter" title="Total head pats">
+              <span class="heart-glyph" aria-hidden="true">♥</span>
+              <span id="pet-count-val">0</span>
+            </span>
+          </div>
+
+          <div class="toy-row">
+            <span class="toy-label" data-i18n="toyLabel">互动玩具</span>
+            <div class="toy-pills" role="group" aria-label="Stage toys">
+              <button type="button" class="toy-btn" data-toy="none" aria-pressed="true" data-i18n="toyNone">收起</button>
+              <button type="button" class="toy-btn" data-toy="pick" aria-pressed="false">
+                <span aria-hidden="true">🎸</span> <span data-i18n="toyPick">哥特拨片</span>
+              </button>
+              <button type="button" class="toy-btn" data-toy="cucumber" aria-pressed="false">
+                <span aria-hidden="true">🥒</span> <span data-i18n="toyCucumber">新鲜黄瓜</span>
+              </button>
+            </div>
+          </div>
+          <p class="stage-hint" data-i18n="stageHint">点击摸头 · 工作中连戳 3 次试试？</p>
+        </div>
+      </section>
+
+      <!-- 7-Pose Manual Pin + Auto Sync -->
+      <section class="card glass-surface">
+        <header class="card-header">
+          <div>
+            <h2 class="card-title" data-i18n="posesTitle">姿态与桌宠同步</h2>
+            <p class="card-sub" data-i18n="posesHint">同步更新侧边栏与聊天输入框桌宠</p>
+          </div>
+        </header>
+
+        <div id="pose-grid" class="pose-grid" role="group" aria-label="Companion poses">
+          <button type="button" class="pose-btn" data-pose="auto" aria-pressed="false">
+            <span class="pose-ico" aria-hidden="true">⚡</span>
+            <span data-i18n="poseAuto">自动同步</span>
+          </button>
+          <button type="button" class="pose-btn" data-pose="working" aria-pressed="false">
+            <span class="pose-ico" aria-hidden="true">⌨</span>
+            <span data-i18n="poseWorking">编码打字</span>
+          </button>
+          <button type="button" class="pose-btn" data-pose="terminal" aria-pressed="false">
+            <span class="pose-ico" aria-hidden="true">&gt;_</span>
+            <span data-i18n="poseTerminal">终端指令</span>
+          </button>
+          <button type="button" class="pose-btn" data-pose="reading" aria-pressed="false">
+            <span class="pose-ico" aria-hidden="true">📖</span>
+            <span data-i18n="poseReading">检索阅读</span>
+          </button>
+          <button type="button" class="pose-btn" data-pose="celebrate" aria-pressed="false">
+            <span class="pose-ico" aria-hidden="true">✨</span>
+            <span data-i18n="poseCelebrate">完成庆祝</span>
+          </button>
+          <button type="button" class="pose-btn" data-pose="failed" aria-pressed="false">
+            <span class="pose-ico" aria-hidden="true">⚠</span>
+            <span data-i18n="poseFailed">出错排查</span>
+          </button>
+          <button type="button" class="pose-btn" data-pose="idle" aria-pressed="false">
+            <span class="pose-ico" aria-hidden="true">☕</span>
+            <span data-i18n="poseIdle">品茶休憩</span>
+          </button>
+          <button type="button" class="pose-btn" data-pose="sleeping" aria-pressed="false">
+            <span class="pose-ico" aria-hidden="true">💤</span>
+            <span data-i18n="poseSleeping">深夜小憩</span>
+          </button>
+        </div>
+
+        <div class="switch-list">
+          <label class="switch-row">
+            <span class="switch-copy">
+              <strong data-i18n="toggleComposerPet">显示输入框桌宠</strong>
+              <small data-i18n="toggleComposerPetDesc">关闭后以透明占位隐藏聊天栏桌宠</small>
+            </span>
+            <input id="toggle-composer-pet" class="switch-input" type="checkbox" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+          <label class="switch-row">
+            <span class="switch-copy">
+              <strong data-i18n="toggleNightRoutine">夜间作息 (22:00–06:00)</strong>
+              <small data-i18n="toggleNightRoutineDesc">深夜空闲自动切换为小憩姿态</small>
+            </span>
+            <input id="toggle-night-routine" class="switch-input" type="checkbox" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+          <label class="switch-row">
+            <span class="switch-copy">
+              <strong data-i18n="toggleBubbles">显示对话气泡</strong>
+              <small data-i18n="toggleBubblesDesc">互动或状态切换时展示角色台词</small>
+            </span>
+            <input id="toggle-bubbles" class="switch-input" type="checkbox" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Inline Custom Quotes Editor -->
+      <section class="card glass-surface">
+        <details id="quotes-details" class="quotes-details" open>
+          <summary class="card-header quotes-summary">
+            <div>
+              <h2 class="card-title" data-i18n="quotesTitle">自定义台词本</h2>
+              <p class="card-sub" data-i18n="quotesSubtitle">实时保存至 custom-quotes.json</p>
+            </div>
+            <span id="quotes-count-badge" class="count-pill">0</span>
+          </summary>
+
+          <form id="quote-form" class="quote-form">
+            <div class="quote-form-row">
+              <select id="quote-trigger" class="select-input" aria-label="Quote trigger">
+                <option value="any" data-i18n="triggerAny">通用随机</option>
+                <option value="idle" data-i18n="triggerIdle">品茶休憩</option>
+                <option value="working" data-i18n="triggerWorking">编码打字</option>
+                <option value="terminal" data-i18n="triggerTerminal">终端指令</option>
+                <option value="reading" data-i18n="triggerReading">检索阅读</option>
+                <option value="celebrate" data-i18n="triggerCelebrate">完成庆祝</option>
+                <option value="failed" data-i18n="triggerFailed">出错排查</option>
+                <option value="sleeping" data-i18n="triggerSleeping">深夜小憩</option>
+              </select>
+              <button type="submit" class="primary-btn compact-btn" data-i18n="quoteAddBtn">添加台词</button>
+            </div>
+            <input id="quote-input" class="text-input" type="text" maxlength="160" autocomplete="off"
+              data-i18n-placeholder="quotePlaceholder" placeholder="写一句想让 Mortis / 睦说的话…">
+          </form>
+
+          <ul id="quotes-list" class="quotes-list"></ul>
+          <p id="quotes-empty" class="empty-note" data-i18n="quoteEmpty">还没有自定义台词，添加一条试试吧～</p>
+        </details>
+      </section>
+    </main>
+
+    <!-- TAB 2: Live Telemetry -->
+    <section id="panel-telemetry" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-telemetry" hidden>
+      <!-- Card Visibility Toggles -->
+      <div class="vis-bar glass-surface">
+        <span class="vis-label" data-i18n="visibilityTitle">监控卡片显示</span>
+        <div class="vis-pills">
+          <button id="vis-quota-btn" class="chip-toggle" type="button" aria-pressed="true" data-i18n="toggleQuotaCard">模型额度</button>
+          <button id="vis-context-btn" class="chip-toggle" type="button" aria-pressed="true" data-i18n="toggleContextCard">会话与 Hook</button>
+        </div>
+      </div>
+
+      <!-- Model Quotas Card -->
+      <section id="quota-card" class="card glass-surface">
+        <header class="card-header">
+          <div>
+            <h2 class="card-title" data-i18n="quotaTitle">模型额度监控</h2>
+            <p id="quota-updated-text" class="card-sub">—</p>
+          </div>
+          <button id="btn-quota-refresh" class="ghost-btn compact-btn" type="button">
+            <span id="quota-refresh-ico" aria-hidden="true">↻</span>
+            <span data-i18n="quotaRefresh">刷新额度</span>
+          </button>
+        </header>
+
+        <div id="quota-groups" class="quota-groups"></div>
+        <div id="quota-unavailable" class="notice-box" hidden>
+          <strong data-i18n="quotaUnavailableTitle">额度数据暂不可用</strong>
+          <p id="quota-error-detail" data-i18n="quotaUnavailableHint">请确认 agy CLI 已登录且可执行 agy usage --json，或稍后点击右上角刷新。</p>
+        </div>
+      </section>
+      <p id="quota-hidden-note" class="hidden-card-note" data-i18n="quotaHiddenNote" hidden>已在上方隐藏「模型额度」卡片。</p>
+
+      <!-- Session Context & Hook Activity Card -->
+      <section id="context-card" class="card glass-surface">
+        <header class="card-header">
+          <div>
+            <h2 class="card-title" data-i18n="contextTitle">会话上下文与 Hook 活动</h2>
+            <p id="ctx-model-line" class="card-sub">—</p>
+          </div>
+          <span id="ctx-state-badge" class="mini-badge">idle</span>
+        </header>
+
+        <div id="ctx-meter-wrap" class="ctx-meter-wrap" hidden>
+          <div class="ctx-meter-top">
+            <span id="ctx-meter-label">Context</span>
+            <strong id="ctx-meter-val">—</strong>
+          </div>
+          <div class="meter-track">
+            <div id="ctx-meter-fill" class="meter-fill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <dl class="metric-grid">
+          <div class="metric-tile">
+            <dt data-i18n="metricTool">活跃 / 最近工具</dt>
+            <dd id="m-tool">—</dd>
+          </div>
+          <div class="metric-tile">
+            <dt data-i18n="metricTurnTools">本轮工具调用</dt>
+            <dd id="m-turn-tools">0</dd>
+          </div>
+          <div class="metric-tile">
+            <dt data-i18n="metricSessionTurns">会话轮次</dt>
+            <dd id="m-session-turns">0</dd>
+          </div>
+          <div class="metric-tile">
+            <dt data-i18n="metricCache">缓存命中 / Token</dt>
+            <dd id="m-cache">—</dd>
+          </div>
+          <div class="metric-tile">
+            <dt data-i18n="metricLastEvent">最近事件</dt>
+            <dd id="m-last-event">—</dd>
+          </div>
+          <div class="metric-tile">
+            <dt data-i18n="metricConv">会话 ID</dt>
+            <dd id="m-conv">—</dd>
+          </div>
+        </dl>
+      </section>
+      <p id="context-hidden-note" class="hidden-card-note" data-i18n="contextHiddenNote" hidden>已在上方隐藏「会话与 Hook」卡片。</p>
+    </section>
+
+    <!-- TAB 3: Live Theme Studio -->
+    <section id="panel-theme" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-theme" hidden>
+      <!-- Target Theme Mode Switcher -->
+      <div class="theme-target-bar glass-surface">
+        <span class="vis-label" data-i18n="themeTargetLabel">正在调校的主题</span>
+        <div class="segmented-two" role="group" aria-label="Target Theme">
+          <button id="studio-mode-dark" class="seg-btn" type="button" data-target-mode="dark" aria-pressed="true" data-i18n="themeDarkTab">Mortis Dark</button>
+          <button id="studio-mode-light" class="seg-btn" type="button" data-target-mode="light" aria-pressed="false" data-i18n="themeLightTab">Mortis Light</button>
+        </div>
+      </div>
+
+      <!-- Live Liquid-Glass + WCAG Contrast Preview -->
+      <section class="card glass-surface">
+        <header class="card-header">
+          <h2 class="card-title" data-i18n="previewTitle">实时液态玻璃与 WCAG 对比度预览</h2>
+        </header>
+
+        <div id="live-preview-stage" class="live-preview-stage" data-preview-mode="dark">
+          <div id="live-preview-sidebar" class="preview-sidebar">
+            <span class="preview-dot"></span>
+            <span class="preview-bar-short"></span>
+            <span class="preview-bar-long"></span>
+          </div>
+          <div class="preview-chat">
+            <div id="live-preview-card" class="preview-glass-card">
+              <strong id="preview-card-title" data-i18n="previewCardTitle">Mortis 液态玻璃卡片</strong>
+              <p id="preview-card-body" data-i18n="previewCardBody">在深红帷幕与冬日雪霁之间保持通透与清晰。</p>
+              <div class="preview-controls">
+                <span id="preview-primary-btn" class="preview-pill-btn" data-i18n="previewPrimaryBtn">主要按钮</span>
+                <span id="preview-link-text" class="preview-link" data-i18n="previewLinkText">主题链接样式</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-Time WCAG Readout Strip -->
+        <div class="wcag-grid">
+          <div class="wcag-chip">
+            <span class="wcag-name" data-i18n="wcagBody">正文/卡片</span>
+            <strong id="wcag-body-ratio">—</strong>
+            <span id="wcag-body-badge" class="wcag-grade aaa">AAA</span>
+          </div>
+          <div class="wcag-chip">
+            <span class="wcag-name" data-i18n="wcagButton">按钮文字</span>
+            <strong id="wcag-btn-ratio">—</strong>
+            <span id="wcag-btn-badge" class="wcag-grade aaa">AAA</span>
+          </div>
+          <div class="wcag-chip">
+            <span class="wcag-name" data-i18n="wcagLink">链接/卡片</span>
+            <strong id="wcag-link-ratio">—</strong>
+            <span id="wcag-link-badge" class="wcag-grade aa">AA</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Curated Accent Presets -->
+      <section class="card glass-surface">
+        <header class="card-header">
+          <h2 class="card-title" data-i18n="presetsTitle">精选强调色预设</h2>
+        </header>
+        <div id="preset-grid" class="preset-grid" role="group" aria-label="Accent presets"></div>
+      </section>
+
+      <!-- 5 Visual Opacity Sliders -->
+      <section class="card glass-surface">
+        <header class="card-header">
+          <h2 class="card-title" data-i18n="slidersTitle">玻璃通透度与壁纸不透明度</h2>
+        </header>
+
+        <div class="slider-stack">
+          <label class="slider-row">
+            <span class="slider-head">
+              <span data-i18n="sliderCard">普通卡片玻璃不透明度</span>
+              <output id="val-cardOpacity" for="sl-cardOpacity">49%</output>
+            </span>
+            <input id="sl-cardOpacity" class="range-input" type="range" min="20" max="80" step="1" value="49">
+          </label>
+
+          <label class="slider-row">
+            <span class="slider-head">
+              <span data-i18n="sliderCardStrong">高对比卡片不透明度</span>
+              <output id="val-cardStrongOpacity" for="sl-cardStrongOpacity">82%</output>
+            </span>
+            <input id="sl-cardStrongOpacity" class="range-input" type="range" min="60" max="95" step="1" value="82">
+          </label>
+
+          <label class="slider-row">
+            <span class="slider-head">
+              <span data-i18n="sliderSidebar">侧边栏玻璃不透明度</span>
+              <output id="val-sidebarOpacity" for="sl-sidebarOpacity">85%</output>
+            </span>
+            <input id="sl-sidebarOpacity" class="range-input" type="range" min="65" max="98" step="1" value="85">
+          </label>
+
+          <label class="slider-row">
+            <span class="slider-head">
+              <span data-i18n="sliderHomeWp">主页壁纸不透明度</span>
+              <output id="val-homeOpacity" for="sl-homeOpacity">1.00</output>
+            </span>
+            <input id="sl-homeOpacity" class="range-input" type="range" min="0.30" max="1.00" step="0.02" value="1.00">
+          </label>
+
+          <label class="slider-row">
+            <span class="slider-head">
+              <span data-i18n="sliderChatWp">聊天壁纸不透明度</span>
+              <output id="val-chatOpacity" for="sl-chatOpacity">1.00</output>
+            </span>
+            <input id="sl-chatOpacity" class="range-input" type="range" min="0.30" max="1.00" step="0.02" value="1.00">
+          </label>
+        </div>
+
+        <div class="studio-actions">
+          <button id="btn-theme-save" class="primary-btn" type="button" data-i18n="btnSaveApply">保存并热应用</button>
+          <button id="btn-theme-reset" class="ghost-btn danger-outline" type="button" data-i18n="btnResetDefaults">一键还原默认</button>
+        </div>
+        <p class="backup-note" data-i18n="backupNote">首次保存前会自动将原版配置备份至 theme-backup.json，可随时无损还原。</p>
+      </section>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

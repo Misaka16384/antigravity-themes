@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agy Orbital Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/preload.js"></script>
+</head>
+<body>
+  <div class="orbital-backdrop" aria-hidden="true"></div>
+  <div id="studio-shell" class="studio-shell" data-accent="default">
+    <header class="top-bar glass-card">
+      <div class="brand">
+        <img class="brand-logo" src="/assets/logo.svg" alt="Agy Orbital" width="28" height="28">
+        <div class="brand-copy">
+          <h1 class="brand-title" data-i18n="appTitle">Agy Orbital Studio</h1>
+          <p class="brand-sub" data-i18n="appSubtitle">星轨工坊 · 哈基米伴侣</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">简</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
+        </div>
+        <button id="sfx-toggle" type="button" class="icon-pill" aria-pressed="true" title="Celesta Chimes">
+          <span id="sfx-icon" aria-hidden="true">♪</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tab-bar glass-card" role="tablist" aria-label="Agy Orbital Studio views">
+      <button id="tab-btn-companion" type="button" role="tab" class="tab-btn is-active" data-tab="companion" aria-selected="true" aria-controls="panel-companion">
+        <span class="tab-glyph" aria-hidden="true">✦</span>
+        <span data-i18n="tabCompanion">哈基米互动</span>
+      </button>
+      <button id="tab-btn-telemetry" type="button" role="tab" class="tab-btn" data-tab="telemetry" aria-selected="false" aria-controls="panel-telemetry">
+        <span class="tab-glyph" aria-hidden="true">◈</span>
+        <span data-i18n="tabTelemetry">额度与监控</span>
+      </button>
+      <button id="tab-btn-theme" type="button" role="tab" class="tab-btn" data-tab="theme" aria-selected="false" aria-controls="panel-theme">
+        <span class="tab-glyph" aria-hidden="true">◐</span>
+        <span data-i18n="tabTheme">主题工坊</span>
+      </button>
+    </nav>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- TAB 1: INTERACTIVE COMPANION -->
+    <main id="panel-companion" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-companion">
+      <section class="stage-card glass-card">
+        <div id="stage-arena" class="stage-arena" tabindex="0" role="button" aria-label="Interact with Gemini-chan">
+          <canvas id="orbital-canvas" class="orbital-canvas" aria-hidden="true"></canvas>
+
+          <div class="stage-hud-top">
+            <span id="stage-status-pill" class="hud-pill status-pill">
+              <span id="stage-status-dot" class="status-dot"></span>
+              <span id="stage-status-text">自动跟随 · 星杯茶歇</span>
+            </span>
+            <span id="pet-counter-pill" class="hud-pill pet-pill">
+              <span aria-hidden="true">✦</span>
+              <span id="pet-counter-text">摸头 0</span>
+            </span>
+          </div>
+
+          <div id="speech-bubble" class="speech-bubble" role="status" aria-live="polite" hidden>
+            <span id="speech-text" class="speech-text"></span>
+          </div>
+
+          <div id="sprite-wrap" class="sprite-wrap">
+            <img id="sprite-img" class="sprite-img" src="/api/stage-svg?state=idle" alt="Pixel Gemini-chan" draggable="false">
+            <div id="composer-hidden-badge" class="hidden-badge" hidden>
+              <span data-i18n="composerHidden">输入框桌宠已隐藏</span>
+            </div>
+          </div>
+
+          <p id="stage-hint" class="stage-hint" data-i18n="stageHintIdle">点我摸头 ✦ 召唤星光</p>
+        </div>
+
+        <div class="toy-bar" role="group" aria-label="Interactive toys">
+          <button type="button" class="toy-btn is-active" data-toy="none" aria-pressed="true">
+            <span aria-hidden="true">✦</span> <span data-i18n="toyNone">摸头模式</span>
+          </button>
+          <button type="button" class="toy-btn" data-toy="laser" aria-pressed="false">
+            <span aria-hidden="true">✧</span> <span data-i18n="toyLaser">星光激光</span>
+          </button>
+          <button type="button" class="toy-btn" data-toy="planet" aria-pressed="false">
+            <span aria-hidden="true">◎</span> <span data-i18n="toyPlanet">迷你行星</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="glass-card section-card">
+        <header class="section-head">
+          <h2 data-i18n="poseSectionTitle">姿态与输入框同步</h2>
+          <span class="chip chip-cyan" data-i18n="poseSyncBadge">实时同步输入框</span>
+        </header>
+        <div id="pose-grid" class="pose-grid" role="group" aria-label="Pose selection">
+          <button type="button" class="pose-btn is-active" data-pose="auto" aria-pressed="true">
+            <span class="pose-ico" aria-hidden="true">∞</span>
+            <span data-i18n="pose_auto">自动跟随</span>
+          </button>
+          <button type="button" class="pose-btn" data-pose="working" aria-pressed="false">
+            <span class="pose-ico" aria-hidden="true">⌨</span>
+            <span data-i18n="pose_working">敲代码</span>
+          </button>
+          <button type="button" class="pose-btn" data-pose="terminal" aria-pressed="false">
+            <span class="pose-ico" aria-hidden="true">&gt;_</span>
+            <span data-i18n="pose_terminal">终端执行</span>
+          </button>
+          <button type="button" class="pose-btn" data-pose="reading" aria-pressed="false">
+            <span class="pose-ico" aria-hidden="true">⌕</span>
+            <span data-i18n="pose_reading">查阅检索</span>
+          </button>
+          <button type="button" class="pose-btn" data-pose="celebrate" aria-pressed="false">
+            <span class="pose-ico" aria-hidden="true">★</span>
+            <span data-i18n="pose_celebrate">任务庆祝</span>
+          </button>
+          <button type="button" class="pose-btn" data-pose="failed" aria-pressed="false">
+            <span class="pose-ico" aria-hidden="true">!</span>
+            <span data-i18n="pose_failed">报错炸毛</span>
+          </button>
+          <button type="button" class="pose-btn" data-pose="idle" aria-pressed="false">
+            <span class="pose-ico" aria-hidden="true">☕</span>
+            <span data-i18n="pose_idle">星杯茶歇</span>
+          </button>
+          <button type="button" class="pose-btn" data-pose="sleeping" aria-pressed="false">
+            <span class="pose-ico" aria-hidden="true">☾</span>
+            <span data-i18n="pose_sleeping">夜间休眠</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="glass-card section-card">
+        <header class="section-head">
+          <h2 data-i18n="controlsTitle">陪伴设置</h2>
+        </header>
+        <div class="toggle-list">
+          <label class="toggle-row">
+            <span class="toggle-copy">
+              <strong data-i18n="toggleComposerPet">显示主输入框桌宠</strong>
+              <small data-i18n="toggleComposerPetHint">关闭时使用透明占位，随时无损恢复</small>
+            </span>
+            <input id="toggle-composer-pet" class="switch-input" type="checkbox" checked>
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-copy">
+              <strong data-i18n="toggleNightRoutine">本地夜间作息 (22:00–06:00)</strong>
+              <small data-i18n="toggleNightRoutineHint">深夜空闲自动切换休眠姿态</small>
+            </span>
+            <input id="toggle-night-routine" class="switch-input" type="checkbox" checked>
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-copy">
+              <strong data-i18n="toggleBubbles">互动与状态气泡</strong>
+              <small data-i18n="toggleBubblesHint">在星轨舞台上方显示哈基米台词</small>
+            </span>
+            <input id="toggle-bubbles" class="switch-input" type="checkbox" checked>
+          </label>
+        </div>
+      </section>
+
+      <section class="glass-card section-card">
+        <header class="section-head">
+          <h2 data-i18n="quotesTitle">自定义台词本</h2>
+          <button id="quote-test-btn" type="button" class="mini-btn" data-i18n="quotesTestBtn">试播一句</button>
+        </header>
+        <form id="quote-form" class="quote-form">
+          <select id="quote-category" class="glass-select" aria-label="Quote category">
+            <option value="any" data-i18n="quotesCategory_any">通用 / 摸头互动</option>
+            <option value="idle" data-i18n="quotesCategory_idle">茶歇空闲</option>
+            <option value="working" data-i18n="quotesCategory_working">敲代码</option>
+            <option value="terminal" data-i18n="quotesCategory_terminal">终端执行</option>
+            <option value="reading" data-i18n="quotesCategory_reading">查阅检索</option>
+            <option value="celebrate" data-i18n="quotesCategory_celebrate">任务庆祝</option>
+            <option value="failed" data-i18n="quotesCategory_failed">报错炸毛</option>
+            <option value="sleeping" data-i18n="quotesCategory_sleeping">夜间休眠</option>
+          </select>
+          <div class="quote-input-row">
+            <input id="quote-input" type="text" class="glass-input" maxlength="140" data-i18n-placeholder="quotesAddPlaceholder" placeholder="写一句新的哈基米台词…">
+            <button id="quote-add-btn" type="submit" class="accent-btn sm" data-i18n="quotesAddBtn">添加保存</button>
+          </div>
+        </form>
+        <ul id="quote-list" class="quote-list"></ul>
+        <p id="quote-empty" class="empty-note" data-i18n="quotesEmpty">还没有自定义台词，写一句让哈基米记住吧 ✦</p>
+      </section>
+    </main>
+
+    <!-- TAB 2: LIVE TELEMETRY -->
+    <main id="panel-telemetry" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-telemetry" hidden>
+      <section class="glass-card section-card compact-card">
+        <header class="section-head">
+          <h2 data-i18n="telemetryCardsTitle">监控卡片显示</h2>
+        </header>
+        <div class="card-vis-row">
+          <label class="vis-pill">
+            <input id="toggle-quota-card" class="switch-input sm" type="checkbox" checked>
+            <span data-i18n="toggleQuotaCard">模型额度卡片</span>
+          </label>
+          <label class="vis-pill">
+            <input id="toggle-context-card" class="switch-input sm" type="checkbox" checked>
+            <span data-i18n="toggleContextCard">上下文与 Hook 活动</span>
+          </label>
+        </div>
+      </section>
+
+      <section id="quota-card" class="glass-card section-card">
+        <header class="section-head">
+          <div class="head-stack">
+            <h2 data-i18n="quotaTitle">模型实时额度</h2>
+            <span id="quota-updated" class="muted-meta"></span>
+          </div>
+          <button id="quota-refresh-btn" type="button" class="icon-pill" title="Refresh Quota" aria-label="Refresh Quota">
+            <span id="quota-refresh-ico" aria-hidden="true">↻</span>
+          </button>
+        </header>
+        <div id="quota-groups" class="quota-groups"></div>
+        <p id="quota-fallback" class="empty-note" data-i18n="quotaUnavailable" hidden>暂未检测到 agy 额度数据（离线或 CLI 未配置），点击右上角可重试。</p>
+      </section>
+
+      <section id="context-card" class="glass-card section-card">
+        <header class="section-head">
+          <h2 data-i18n="contextTitle">会话上下文与 Hook 活动</h2>
+          <span id="ctx-state-chip" class="chip chip-cyan">idle</span>
+        </header>
+
+        <div class="ctx-meta-strip">
+          <div class="ctx-tag">
+            <span class="ctx-tag-label" data-i18n="contextModelLabel">当前模型</span>
+            <strong id="ctx-model">—</strong>
+          </div>
+          <div class="ctx-tag">
+            <span class="ctx-tag-label" data-i18n="contextToolLabel">最近工具</span>
+            <strong id="ctx-tool">—</strong>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-tile">
+            <span class="kpi-label" data-i18n="contextTurnTools">本轮工具调用</span>
+            <strong id="kpi-turn-tools" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label" data-i18n="contextSessionTurns">会话轮次</span>
+            <strong id="kpi-session-turns" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label" data-i18n="contextTurnDuration">本轮耗时</span>
+            <strong id="kpi-duration" class="kpi-value">0s</strong>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label" data-i18n="contextCacheRate">缓存命中率</span>
+            <strong id="kpi-cache" class="kpi-value">—</strong>
+            <span id="kpi-tokens" class="kpi-sub"></span>
+          </div>
+        </div>
+
+        <footer class="ctx-footer">
+          <span id="ctx-event-line" class="muted-meta" data-i18n="contextNoActivity">等待 Antigravity 生命周期 Hook 触发…</span>
+          <span id="ctx-conv-id" class="conv-badge" hidden></span>
+        </footer>
+      </section>
+    </main>
+
+    <!-- TAB 3: LIVE THEME STUDIO -->
+    <main id="panel-theme" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-theme" hidden>
+      <section class="glass-card section-card">
+        <header class="section-head">
+          <h2 data-i18n="themePreviewTitle">星轨液态玻璃实时预览</h2>
+          <span id="theme-preset-badge" class="chip chip-cyan">星轨冰青</span>
+        </header>
+
+        <div id="theme-mini-preview" class="theme-mini-preview">
+          <div id="preview-wp-layer" class="preview-wp-layer" aria-hidden="true"></div>
+          <aside id="preview-sidebar" class="preview-sidebar">
+            <span class="preview-dot"></span>
+            <span class="preview-sidebar-label" data-i18n="themePreviewSidebar">侧边栏</span>
+            <span class="preview-bar w70"></span>
+            <span class="preview-bar w50"></span>
+            <span class="preview-bar w85"></span>
+          </aside>
+          <div class="preview-main">
+            <div id="preview-normal-card" class="preview-card">
+              <div class="preview-card-title" data-i18n="themePreviewCardNormal">常规液态玻璃卡片</div>
+              <div class="preview-card-actions">
+                <span id="preview-primary-btn" class="preview-btn" data-i18n="themePreviewBtn">星轨主按钮</span>
+                <span id="preview-link-txt" class="preview-link" data-i18n="themePreviewLink">星光链接</span>
+              </div>
+            </div>
+            <div id="preview-strong-card" class="preview-card strong">
+              <div class="preview-card-title" data-i18n="themePreviewCardStrong">高对比雾面玻璃卡片</div>
+              <div class="preview-code-sample">const orbit = &quot;agy-v3&quot;;</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wcag-strip">
+          <div class="wcag-header">
+            <span data-i18n="themeWcagTitle">WCAG 2.1 实时对比度</span>
+          </div>
+          <div class="wcag-grid">
+            <div class="wcag-item">
+              <span class="wcag-name" data-i18n="wcagTextNormal">正文 / 常规卡</span>
+              <span class="wcag-reading"><strong id="wcag-text-normal">—</strong> <em id="wcag-text-normal-grade" class="grade-pill">AAA</em></span>
+            </div>
+            <div class="wcag-item">
+              <span class="wcag-name" data-i18n="wcagAccentNormal">主色 / 常规卡</span>
+              <span class="wcag-reading"><strong id="wcag-accent-normal">—</strong> <em id="wcag-accent-normal-grade" class="grade-pill">AAA</em></span>
+            </div>
+            <div class="wcag-item">
+              <span class="wcag-name" data-i18n="wcagBtnText">按钮字 / 主色</span>
+              <span class="wcag-reading"><strong id="wcag-btn-text">—</strong> <em id="wcag-btn-text-grade" class="grade-pill">AAA</em></span>
+            </div>
+            <div class="wcag-item">
+              <span class="wcag-name" data-i18n="wcagTextStrong">正文 / 高对比卡</span>
+              <span class="wcag-reading"><strong id="wcag-text-strong">—</strong> <em id="wcag-text-strong-grade" class="grade-pill">AAA</em></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card section-card">
+        <header class="section-head">
+          <h2 data-i18n="themePresetsTitle">星轨主题色预设</h2>
+        </header>
+        <div id="preset-grid" class="preset-grid" role="group" aria-label="Cosmic accent presets">
+          <button type="button" class="preset-card is-active" data-preset="default" aria-pressed="true">
+            <span class="preset-orb" style="background:linear-gradient(135deg,#6cc8ff,#baa0ff)"></span>
+            <span class="preset-label" data-i18n="preset_default">星轨冰青</span>
+          </button>
+          <button type="button" class="preset-card" data-preset="nebula" aria-pressed="false">
+            <span class="preset-orb" style="background:linear-gradient(135deg,#baa0ff,#6cc8ff)"></span>
+            <span class="preset-label" data-i18n="preset_nebula">星云紫韵</span>
+          </button>
+          <button type="button" class="preset-card" data-preset="solar" aria-pressed="false">
+            <span class="preset-orb" style="background:linear-gradient(135deg,#ffd089,#ff96b4)"></span>
+            <span class="preset-label" data-i18n="preset_solar">日冕暖金</span>
+          </button>
+          <button type="button" class="preset-card" data-preset="emerald" aria-pressed="false">
+            <span class="preset-orb" style="background:linear-gradient(135deg,#5ee6b8,#6cc8ff)"></span>
+            <span class="preset-label" data-i18n="preset_emerald">极光翠影</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="glass-card section-card">
+        <header class="section-head">
+          <h2 data-i18n="themeSlidersTitle">玻璃通透与壁纸调校</h2>
+        </header>
+        <div class="slider-list">
+          <label class="slider-row">
+            <span class="slider-top">
+              <span data-i18n="sliderNormalCard">常规卡片透明度</span>
+              <output id="out-normal-card" for="slider-normal-card">48%</output>
+            </span>
+            <input id="slider-normal-card" class="cosmic-range" type="range" min="20" max="80" step="1" value="48">
+          </label>
+          <label class="slider-row">
+            <span class="slider-top">
+              <span data-i18n="sliderStrongCard">高对比卡片透明度</span>
+              <output id="out-strong-card" for="slider-strong-card">82%</output>
+            </span>
+            <input id="slider-strong-card" class="cosmic-range" type="range" min="60" max="95" step="1" value="82">
+          </label>
+          <label class="slider-row">
+            <span class="slider-top">
+              <span data-i18n="sliderSidebar">侧边栏透明度</span>
+              <output id="out-sidebar" for="slider-sidebar">85%</output>
+            </span>
+            <input id="slider-sidebar" class="cosmic-range" type="range" min="65" max="98" step="1" value="85">
+          </label>
+          <label class="slider-row">
+            <span class="slider-top">
+              <span data-i18n="sliderHomeWp">主页壁纸不透明度</span>
+              <output id="out-home-wp" for="slider-home-wp">1.00</output>
+            </span>
+            <input id="slider-home-wp" class="cosmic-range" type="range" min="0.30" max="1.00" step="0.02" value="1.00">
+          </label>
+          <label class="slider-row">
+            <span class="slider-top">
+              <span data-i18n="sliderChatWp">对话壁纸不透明度</span>
+              <output id="out-chat-wp" for="slider-chat-wp">1.00</output>
+            </span>
+            <input id="slider-chat-wp" class="cosmic-range" type="range" min="0.30" max="1.00" step="0.02" value="1.00">
+          </label>
+        </div>
+
+        <div class="theme-actions">
+          <button id="theme-apply-btn" type="button" class="accent-btn" data-i18n="themeApplyBtn">保存并热应用</button>
+          <button id="theme-reset-btn" type="button" class="ghost-btn" data-i18n="themeResetBtn">一键恢复默认</button>
+        </div>
+        <p id="theme-backup-note" class="backup-note" data-i18n="themeBackupPending">首次保存时将自动备份原版默认主题</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

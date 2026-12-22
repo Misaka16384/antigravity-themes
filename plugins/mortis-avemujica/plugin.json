@@ -1,8 +1,8 @@
 {
   "name": "mortis-avemujica",
   "displayName": "Mortis · Ave Mujica",
-  "version": "2.0.0",
-  "description": "Paired Dark & Light UI themes inspired by Wakaba Mutsumi & Mortis (Ave Mujica) — native 2K QHD 16-frame layered animated WebP wallpapers with zero-gradient uniform chat contrast, seam-matched sidebars, Normal ~50% liquid-glass vs Strong 82% smoked-glass modes, and live hooks.json seated typing & tea-sipping desk pets.",
+  "version": "3.0.0",
+  "description": "Paired Dark & Light 2K QHD animated UI themes inspired by Wakaba Mutsumi & Mortis (Ave Mujica) with Mortis Studio — a native zero-Electron Aux-Pane Sidecar featuring interactive petting & cursor toys, 6-hook 8-state composer desk pets, live model quota & hook telemetry, and a real-time Theme Studio with WCAG contrast checks and 1-click reset.",
   "author": {
     "name": "Misaka16384",
     "url": "https://github.com/Misaka16384"
@@ -11,8 +11,8 @@
   "repository": "https://github.com/Misaka16384/antigravity-themes",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Adjust the transparency or crimson glow of the Mortis Dark theme",
-    "Tune the Light mode sage-pine accents or syntax colors in Mortis",
-    "Add another Ave Mujica member variant to this theme plugin"
+    "Open Mortis Studio to interact with Mortis and tune theme glass opacity",
+    "Switch Mortis Dark or Light accent presets and check WCAG contrast",
+    "Customize Mortis's companion quotes or toggle the composer desk pet"
   ]
 }

@@ -53,10 +53,13 @@ for NAME in "${TARGETS[@]}"; do
 done
 
 if ! command -v node >/dev/null 2>&1; then
-  echo "[Note] 'node' was not found on PATH. Themes & seated idle pets work normally, but live working/failed pet transitions require Node.js on PATH."
+  echo "[Note] 'node' was not found on PATH. Themes & seated idle pets work normally, but live 6-hook desk-pet transitions and Aux-Pane Studios require Node.js (20+) on PATH."
 else
-  echo "[OK] Node.js detected ($(command -v node)) — live desk-pet state hooks enabled."
+  echo "[OK] Node.js detected ($(command -v node)) — 6-hook desk pets & native Sidecar Studios enabled."
 fi
 
 echo ""
-echo "Next step: Reload Antigravity, open Settings > Appearance > Preset (or Customizations > Plugins), and select 'Mortis' or 'Agy Orbital'."
+echo "Next steps:"
+echo "  1. Reload/restart Antigravity."
+echo "  2. Open Settings > Appearance > Preset (or Customizations > Plugins) and select 'Mortis' or 'Agy Orbital'."
+echo "  3. Open Overview > Plugins > 'Mortis Studio' or 'Agy Orbital Studio' for interactive petting, live quota/CTX telemetry, and visual Theme Studio!"

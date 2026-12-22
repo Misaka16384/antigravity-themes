@@ -1,8 +1,8 @@
 {
   "name": "agy-orbital",
-  "displayName": "Agy Orbital",
-  "version": "2.0.0",
-  "description": "Dark cosmic liquid-glass UI theme crafted from Agy's orbital singularity artwork — native 2K QHD 16-frame layered animated WebP wallpapers (static A-ring, gentle layered hair sway, 42 twinkling stars, zero-gradient uniform chat contrast), seam-matched orbital-navy sidebar, Normal ~48% liquid-glass vs Strong 82% smoked-glass modes, and live hooks.json seated typing & starry-mug sipping Pixel Gemini-chan desk pet.",
+  "displayName": "Agy Orbital Studio",
+  "version": "3.0.0",
+  "description": "Cosmic deep-navy liquid-glass theme with 2K layered animated WebP wallpapers, 8-state 6-hook Pixel Gemini-chan composer desk pet, and zero-Electron native Agy Orbital Studio aux-pane sidecar (interactive companion & starlight toys, live model quota & hook telemetry, and real-time WCAG Theme Studio in 简体中文 / English / 日本語).",
   "author": {
     "name": "Misaka16384",
     "url": "https://github.com/Misaka16384"
@@ -11,8 +11,8 @@
   "repository": "https://github.com/Misaka16384/antigravity-themes",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Adjust the transparency or glass glow of the Agy Orbital theme",
-    "Create a companion Light mode preset for the Agy Orbital theme",
-    "Tune the syntax highlighting colors in Agy Orbital for better focus"
+    "Open Agy Orbital Studio to pet Gemini-chan or play with the Starlight Laser",
+    "Tune Agy Orbital liquid-glass card opacity and cosmic accent preset with live WCAG contrast",
+    "Check live model quota gauges, hook activity, or customize Gemini-chan quotes in Agy Orbital Studio"
   ]
 }

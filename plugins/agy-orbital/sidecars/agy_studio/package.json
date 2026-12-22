@@ -1,0 +1,7 @@
+{
+  "name": "agy_studio",
+  "version": "3.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Native Antigravity Aux-Pane Sidecar for Agy Orbital Studio"
+}

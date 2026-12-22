@@ -1,27 +1,48 @@
-# Antigravity Themes (`v2.0.0`)
+# Antigravity Themes & Native Studios (`v3.0.0`)
 
-Curated **2K QHD** animated liquid-glass theme plugins for **Google Antigravity**, featuring layered background-free hair motion, zero-gradient uniform chat legibility, seam-matched sidebars, Normal vs. Strong glass contrast tiers, and live `hooks.json` seated typing & tea-sipping desk pets.
+Curated **2K QHD** animated liquid-glass theme plugins for **Google Antigravity**, now upgraded with **zero-Electron native Aux-Pane Sidecar Studios (`Mortis Studio` & `Agy Orbital Studio`)**, **6-hook / 8-state** seated composer desk pets, live **Quota & Context (CTX)** telemetry, and a real-time **WCAG Theme Studio**!
 
-精选 **Google Antigravity** 2K QHD 动态液态玻璃主题插件合集：分层无背景拖拽动态发丝、零渐变均匀聊天护眼对比度、边栏与壁纸无缝一体化配色、普通液态玻璃 / 高对比烟熏玻璃双模式，以及由 `hooks.json` 实时驱动的**坐姿敲代码 / 喝茶摸鱼**桌面小宠物。
+精选 **Google Antigravity** 2K QHD 动态液态玻璃主题与原生互动插件合集（**零 Electron、零第三方依赖**）：分层无背景拖拽 2K 动态壁纸、无缝一体化边栏、双档液态/熏黑玻璃、**全 6 生命周期钩子 8 态像素小工位**，以及原生右侧辅助面板 **Mortis Studio / Agy Orbital Studio**（摸头画布玩具、实时 5h/周额度与上下文监控、可视化实时 WCAG 主题工坊）。
 
 <p align="center">
-  <a href="https://github.com/Misaka16384/antigravity-themes/releases/download/v2.0.0/antigravity-themes-promo-1080p60.mp4">
-    <img src="previews/showcase-demo.webp" alt="Antigravity Themes v2.0 — 25s Animated Showcase" width="100%" />
+  <a href="https://github.com/Misaka16384/antigravity-themes/releases/download/v3.0.0/antigravity-themes-promo-1080p60.mp4">
+    <img src="previews/showcase-demo.webp" alt="Antigravity Themes — 25s Animated Showcase" width="100%" />
   </a>
   <br />
   <sub>
     🎬 <strong>25s Animated Showcase</strong> ·
-    <a href="https://github.com/Misaka16384/antigravity-themes/releases/download/v2.0.0/antigravity-themes-promo-1080p60.mp4">
+    <a href="https://github.com/Misaka16384/antigravity-themes/releases/download/v3.0.0/antigravity-themes-promo-1080p60.mp4">
       ▶ Download Full 1080p @ 60fps MP4 with Original Stereo Soundtrack (16.9 MiB)
     </a>
     ·
-    <a href="https://github.com/Misaka16384/antigravity-themes/releases/tag/v2.0.0">Release v2.0.0</a>
+    <a href="https://github.com/Misaka16384/antigravity-themes/releases/tag/v3.0.0">Release v3.0.0</a>
   </sub>
 </p>
 
 ---
 
-## Previews / 效果预览
+## What's New in `v3.0.0` / v3.0.0 核心重磅升级（零 Electron · 纯原生扩展）
+
+### 1. Native Aux-Pane Sidecars — `Mortis Studio` & `Agy Orbital Studio`
+Built directly on Antigravity's official `sidecar_sdk` (`SIDECAR_UI_ENTRYPOINT_AUX_PANE`) with **zero Electron runtime and zero npm install**:
+- **Interactive Companion Stage**: Mouse petting (`摸头` particle bursts + persistent counter), rapid 3× poke busy reaction, interactive stage toys (**Gothic Guitar Pick / Fresh Cucumber** for Mortis; **Starlight Laser / Mini Orbit Planet** for Agy), synthesized Web Audio chimes, **简体中文 / English / 日本語** quotes + inline `custom-quotes.json` editor, and 8-pose manual pin live-synced to the chat composer!
+- **Live Quota & Context Telemetry (Zero Context Tokens)**: Local read-only `5h` & `Weekly` quota bars via `agy usage --json` plus live session model, active tool, turn duration, tool call count, and cache-hit telemetry.
+- **Visual Live Theme Studio (实时主题工坊)**: Tune Normal/Strong glass card opacity, sidebar opacity, wallpaper opacity, and curated Dark/Light/Cosmic accent presets with **real-time WCAG AA/AAA contrast verification**, atomic **Save & Hot-Apply** to `themes/*.json`, and 1-click **Reset Defaults** (backed up byte-for-byte with original JSONC comments).
+
+| **Mortis Studio** (Dark & Light · Companion · Telemetry · WCAG Theme Studio) |
+|---|
+| ![Mortis Studio v3.0](previews/mortis-studio-v3.png) |
+
+| **Agy Orbital Studio** (Companion & Starlight Toys · Telemetry · WCAG Theme Studio) |
+|---|
+| ![Agy Orbital Studio v3.0](previews/agy-studio-v3.png) |
+
+### 2. Full 6-Hook, 8-State Composer Desk Pets (+ Local Night Routine)
+![8-State Desk Pets v3.0](previews/desk-pets-v3-states.png)
+
+---
+
+## Theme & Wallpaper Previews / 2K 壁纸与无缝边栏预览
 
 ### 1. Native `2560×1440` (2K QHD) Home & Uniform Chat Wallpapers
 ![2K QHD Wallpapers Showcase](previews/wallpapers-2k-showcase.jpg)
@@ -89,21 +110,26 @@ agy plugin install ./plugins/agy-orbital
 # macOS/Linux: ~/.gemini/config/plugins/mortis-avemujica/plugin.json
 ```
 
-### Applying the Theme / 启用主题
+### Applying the Theme & Opening the Studio / 启用主题与互动面板
 1. Reload or restart **Antigravity**.
 2. Open **Settings → Appearance → Preset** (or **Customizations → Plugins → Themes**) and choose **`Mortis`** (automatically pairs Dark & Light!) or **`Agy Orbital`**.
-3. Toggle **Strong contrast** anytime to switch between ~50% Liquid Glass and 82% Smoked Glass.
+3. Open **Overview → Plugins → `Mortis Studio`** or **`Agy Orbital Studio`** inside any conversation to interact with the companion, check live Quota / CTX telemetry, or customize glass opacity & accents in real time.
+4. Toggle **Strong contrast** anytime to switch between ~50% Liquid Glass and 82% Smoked Glass.
 
 ---
 
-## Live Desk-Pet Hooks Note / 桌面小宠物实时联动说明
+## Live 6-Hook Desk-Pet & Telemetry Note / 6 钩子实时联动与遥测说明
 
-Each plugin ships a lightweight zero-dependency hook (`hooks.json` + `scripts/pet-hook.mjs`) that atomically swaps `assets/chat-column-*.svg` between prebuilt `idle`, `working`, and `failed` states:
-- `PreInvocation` → **`working`** (seated typing on backlit laptop + scrolling code + `···` dots)
-- `PostToolUse` (on tool error) / `Stop` (`ERROR`) → **`failed`** (smoking glitch laptop + alert `!`)
-- `Stop` (normal completion) → **`idle`** (closed laptop + cozy seated tea-sipping / cucumber / star pop)
+Each plugin ships a zero-dependency Node.js hook router (`hooks.json` + `scripts/pet-hook.mjs` + `scripts/state-store.mjs` + `scripts/telemetry.mjs`) that listens to all 6 Antigravity lifecycle hooks and atomically swaps `assets/chat-column-*.svg` across 8 prebuilt states:
+- `PreInvocation` / edit tools (`PreToolUse`) → **`working`** (seated typing on backlit laptop + scrolling code + `···`)
+- Terminal tools (`run_command`, `bash`, `shell`) → **`terminal`** (blinking `>_` green/cyan console)
+- Read/search tools (`read_file`, `grep`, `search`, `web`) → **`reading`** (magnifying glass + document scanlines)
+- `PostToolUse` (error) / `Stop` (`ERROR`) → **`failed`** (smoking glitch laptop + alert `!` + face-down flop / pout / shiver)
+- `Stop` (multi-tool `>= 3` or long turn `>= 15s`) → **`celebrate`** (green `✓` + confetti sparkles)
+- `Stop` (normal) / `SessionStart` → **`idle`** (closed laptop + cozy tea-sipping / cucumber / star pop) or **`sleeping`** (`Zzz` crescent moon during `22:00–06:00` local night routine)
+- Studio toggle OFF → **`empty`** (1×1 transparent SVG; 1-click restore anytime)
 
-> **Requirement**: Live state transitions run via `node ./scripts/pet-hook.mjs` and require **Node.js** (`node` on `PATH`). If Node.js is not installed, the themes, 2K animated wallpapers, and cozy seated `idle` desk pets still work normally with graceful fallback.
+> **Privacy & Requirement**: All hook state (`~/.antigravity-themes-studio/<plugin>/`), `agy usage --json` quota polling, and local transcript token/cache metrics run **100% locally** with zero external network calls and zero prompt-text inspection. Requires **Node.js (20+)** on `PATH` for live hooks & Sidecar Studios (themes and seated `idle` pets still work cleanly without Node.js).
 
 ---
 

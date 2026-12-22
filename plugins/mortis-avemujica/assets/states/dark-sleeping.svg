@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <style>
+      @keyframes steamRiseA {
+        0%   { opacity: 0; transform: translate(0px, 0px); }
+        33%  { opacity: 0.78; transform: translate(-1px, -4px); }
+        100% { opacity: 0; transform: translate(1.5px, -11px); }
+      }
+      @keyframes steamRiseB {
+        0%   { opacity: 0; transform: translate(0px, 0px); }
+        33%  { opacity: 0.70; transform: translate(1.5px, -5px); }
+        100% { opacity: 0; transform: translate(-1px, -12px); }
+      }
+      @keyframes floatHolo {
+        0%, 100% { transform: translateY(0px); opacity: 0.78; }
+        50%      { transform: translateY(-3px); opacity: 1.0; }
+      }
+      .stm-a   { animation: steamRiseA 2.4s steps(3, end) infinite; }
+      .stm-b   { animation: steamRiseB 2.4s steps(3, end) 1.2s infinite; }
+      .holo-fl { animation: floatHolo 2.4s steps(2, end) infinite; }
+      @keyframes ledSleep {
+        0%, 100% { opacity: 0.24; }
+        50%      { opacity: 0.96; }
+      }
+      @keyframes moonGlow {
+        0%, 100% { opacity: 0.68; }
+        50%      { opacity: 0.96; }
+      }
+      @keyframes zzzDrift {
+        0%   { opacity: 0.20; transform: translate(0px, 2px); }
+        33%  { opacity: 0.96; transform: translate(-1.5px, -2.5px); }
+        66%  { opacity: 0.85; transform: translate(-3.0px, -6.5px); }
+        100% { opacity: 0.20; transform: translate(0px, 2px); }
+      }
+      .slp-ld  { animation: ledSleep 3.0s steps(2, end) infinite; }
+      .moon-gl { animation: moonGlow 3.2s steps(2, end) infinite; }
+      .zzz-1   { animation: zzzDrift 3.0s steps(3, end) 0.0s infinite; }
+      .zzz-2   { animation: zzzDrift 3.0s steps(3, end) -1.0s infinite; }
+      .zzz-3   { animation: zzzDrift 3.0s steps(3, end) -2.0s infinite; }
+      @keyframes frSlp {
+          0.00% { transform: translate(0px, 0px); }
+         50.00% { transform: translate(-96px, 0px); }
+        100.00% { transform: translate(0px, 0px); }
+      }
+      @keyframes sleepBob {
+        0%, 100% { transform: translateY(0px); }
+        50%      { transform: translateY(0.8px); }
+      }
+      .pet-dock  { transform-box: view-box; transform: translateX(74%); }
+      .sleep-bob { animation: sleepBob 3.2s steps(2, end) infinite; }
+      .fr-slp    { animation: frSlp 3.20s steps(1, end) infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; }
+      }
+    </style>
+    <radialGradient id="petGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#ff6b86" stop-opacity="0.28"/>
+      <stop offset="60%"  stop-color="#f5c67a" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#ff6b86" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lampCone" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%"   stop-color="#88aaff" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#88aaff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0 -179)">
+    <svg y="100%" width="100%" height="108" overflow="visible">
+      <g class="pet-dock">
+        
+        <!-- Mini gothic electric guitar leaning cozily by Mortis's desk -->
+        <g transform="translate(-71 40.5) rotate(-8 6 24)" shape-rendering="crispEdges">
+          <rect x="4" y="0"  width="3" height="4"  fill="#090406"/>
+          <rect x="5" y="1"  width="1" height="2"  fill="#ff6b86"/>
+          <rect x="4" y="4"  width="2" height="14" fill="#3a1c26"/>
+          <rect x="5" y="4"  width="1" height="14" fill="#d4b292"/>
+          <rect x="1" y="17" width="9" height="12" fill="#090406"/>
+          <rect x="2" y="18" width="7" height="10" fill="#220c14"/>
+          <rect x="3" y="19" width="5" height="8"  fill="#8c1e36"/>
+          <rect x="4" y="21" width="3" height="2"  fill="#f5c67a"/>
+          <rect x="4" y="24" width="3" height="1"  fill="#ff9eb0"/>
+        </g>
+        <!-- Desk rear frame & right support leg -->
+        <g transform="translate(-58 49.5)" shape-rendering="crispEdges">
+          <ellipse cx="34" cy="22.0" rx="36" ry="2.2" fill="#000000" fill-opacity="0.28"/>
+          <rect x="4"  y="14.0" width="60" height="2" fill="#090406" fill-opacity="0.55"/>
+          <rect x="4"  y="14.0" width="60" height="1" fill="#2d121c" fill-opacity="0.80"/>
+          <rect x="61" y="4" width="4" height="18.0" fill="#090406" fill-opacity="0.85"/>
+          <rect x="62" y="4" width="2" height="17.0" fill="#2d121c" fill-opacity="0.88"/>
+          <rect x="7"  y="4" width="17" height="6" fill="#090406"/>
+          <rect x="8"  y="5" width="15" height="4" fill="#2d121c"/>
+          <rect x="13" y="6.5" width="4" height="1" fill="#783a4e"/>
+        </g>
+        <!-- Cozy study / swivel chair tucked right up against the computer desk -->
+        <g transform="translate(6 0)" shape-rendering="crispEdges">
+          <ellipse cx="16" cy="71.5" rx="15" ry="2.2" fill="#000000" fill-opacity="0.28"/>
+          <rect x="14" y="62.5" width="4"  height="7.0" fill="#090406"/>
+          <rect x="15" y="62.5" width="2"  height="7.0" fill="#261018"/>
+          <rect x="6"  y="68.5"    width="20" height="2"                fill="#090406"/>
+          <rect x="7"  y="69.5"    width="3"  height="2"                fill="#261018"/>
+          <rect x="14" y="69.5"    width="4"  height="2"                fill="#261018"/>
+          <rect x="22" y="69.5"    width="3"  height="2"                fill="#261018"/>
+          <!-- Cushioned backrest -->
+          <rect x="24" y="33.5"     width="8" height="27" fill="#090406"/>
+          <rect x="25" y="34.5" width="6" height="25"     fill="#7a1d33"/>
+          <rect x="25" y="34.5" width="2" height="25"     fill="#b83552" fill-opacity="0.72"/>
+          <rect x="21" y="59.5" width="6" height="3" fill="#090406"/>
+          <rect x="22" y="60.5" width="4" height="1" fill="#261018"/>
+          <!-- Seat cushion -->
+          <rect x="0"  y="58.5"     width="27" height="5" fill="#090406"/>
+          <rect x="1"  y="59.5" width="25" height="3" fill="#7a1d33"/>
+          <rect x="1"  y="59.5" width="25" height="1" fill="#b83552"/>
+        </g>
+        <g transform="translate(-15 0)">
+          <g class="sleep-bob">
+            <svg width="68" height="74" viewBox="0 0 96 104" overflow="hidden">
+              <image class="fr-slp" href="data:image/webp;base64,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" width="192" height="104"/>
+            </svg>
+          </g>
+        </g>
+        
+        <!-- Desk tabletop & far-left leg -->
+        <g transform="translate(-58 49.5)" shape-rendering="crispEdges">
+          <rect x="3"  y="4" width="4" height="18.0" fill="#090406"/>
+          <rect x="4"  y="4" width="2" height="17.0" fill="#2d121c"/>
+          <rect x="0"  y="0" width="70" height="5" fill="#090406"/>
+          <rect x="1"  y="1" width="68" height="3" fill="#4d2332"/>
+          <rect x="1"  y="1" width="68" height="1" fill="#783a4e"/>
+        </g>
+        <!-- Cozy arched desk lamp -->
+        <g transform="translate(-56 24.5)">
+          <polygon class="moon-gl" points="10,7 30,25 1,25" fill="url(#lampCone)"/>
+          <g shape-rendering="crispEdges">
+            <rect x="1" y="23" width="8" height="2" fill="#090406"/>
+            <rect x="2" y="23" width="6" height="1" fill="#c29359"/>
+            <rect x="3" y="13" width="2" height="10" fill="#c29359"/>
+            <rect x="4" y="6"  width="2" height="8"  fill="#c29359"/>
+            <rect x="5" y="3"  width="6" height="2"  fill="#c29359"/>
+            <rect x="7" y="4"  width="7" height="3"  fill="#090406"/>
+            <rect x="8" y="4"  width="5" height="2"  fill="#c29359"/>
+            <rect class="moon-gl" x="8" y="6" width="5" height="1.6" fill="#cfe0ff" fill-opacity="0.42"/>
+          </g>
+        </g>
+        <!-- Desk teacup/mug -->
+        <g transform="translate(-45 40.5)" shape-rendering="crispEdges">
+          <rect x="0" y="1" width="8" height="8" fill="#090406"/>
+          <rect x="1" y="2" width="6" height="6" fill="#a12944"/>
+          <rect x="2" y="2" width="2" height="5" fill="#ffa3b5" fill-opacity="0.5"/>
+          <rect x="8" y="3" width="2.5" height="4" fill="#090406"/>
+          <rect x="8" y="4" width="1.5" height="2" fill="#a12944"/>
+        </g>
+        <!-- Closed sleeping laptop on desk with soft breathing sleep LED -->
+        <g transform="translate(-31 44.5)" shape-rendering="crispEdges">
+          <rect x="0" y="0" width="34" height="5" fill="#090406"/>
+          <rect x="1" y="1" width="32" height="1.6" fill="#3e222e"/>
+          <rect x="1" y="2.6" width="32" height="1.6" fill="#220f17"/>
+          <rect class="slp-ld" x="28" y="2.5" width="3.2" height="1.5" fill="#98b8ff"/>
+        </g>
+        <!-- Tiny pixel crescent moon softly gleaming over the dimmed desk lamp -->
+        <g transform="translate(-45 15.5)" shape-rendering="crispEdges">
+          <g class="moon-gl">
+            <rect x="1" y="-1" width="4" height="1" fill="#090406"/>
+            <rect x="0" y="0"  width="4" height="6" fill="#090406"/>
+            <rect x="1" y="6"  width="4" height="1" fill="#090406"/>
+            <rect x="2" y="0" width="3" height="1.2" fill="#f2e6b0"/>
+            <rect x="1" y="1" width="2" height="4.0" fill="#f2e6b0"/>
+            <rect x="2" y="5" width="3" height="1.2" fill="#f2e6b0"/>
+          </g>
+        </g>
+        <!-- Floating Z z z pixel letters drifting peacefully from sleeping pet -->
+        <g transform="translate(-2.0 17.0)"><g class="zzz-1" shape-rendering="crispEdges"><rect x="-0.60" y="-0.60" width="2.40" height="2.40" fill="#090406"/><rect x="0.60" y="-0.60" width="2.40" height="2.40" fill="#090406"/><rect x="1.80" y="-0.60" width="2.40" height="2.40" fill="#090406"/><rect x="3.00" y="-0.60" width="2.40" height="2.40" fill="#090406"/><rect x="1.80" y="0.60" width="2.40" height="2.40" fill="#090406"/><rect x="0.60" y="1.80" width="2.40" height="2.40" fill="#090406"/><rect x="-0.60" y="3.00" width="2.40" height="2.40" fill="#090406"/><rect x="0.60" y="3.00" width="2.40" height="2.40" fill="#090406"/><rect x="1.80" y="3.00" width="2.40" height="2.40" fill="#090406"/><rect x="3.00" y="3.00" width="2.40" height="2.40" fill="#090406"/><rect x="0.00" y="0.00" width="1.20" height="1.20" fill="#e0c2ff"/><rect x="1.20" y="0.00" width="1.20" height="1.20" fill="#e0c2ff"/><rect x="2.40" y="0.00" width="1.20" height="1.20" fill="#e0c2ff"/><rect x="3.60" y="0.00" width="1.20" height="1.20" fill="#e0c2ff"/><rect x="2.40" y="1.20" width="1.20" height="1.20" fill="#e0c2ff"/><rect x="1.20" y="2.40" width="1.20" height="1.20" fill="#e0c2ff"/><rect x="0.00" y="3.60" width="1.20" height="1.20" fill="#e0c2ff"/><rect x="1.20" y="3.60" width="1.20" height="1.20" fill="#e0c2ff"/><rect x="2.40" y="3.60" width="1.20" height="1.20" fill="#e0c2ff"/><rect x="3.60" y="3.60" width="1.20" height="1.20" fill="#e0c2ff"/></g></g><g transform="translate(-10.5 9.5)"><g class="zzz-2" shape-rendering="crispEdges"><rect x="-0.60" y="-0.60" width="2.45" height="2.45" fill="#090406"/><rect x="0.65" y="-0.60" width="2.45" height="2.45" fill="#090406"/><rect x="1.90" y="-0.60" width="2.45" height="2.45" fill="#090406"/><rect x="3.15" y="-0.60" width="2.45" height="2.45" fill="#090406"/><rect x="4.40" y="-0.60" width="2.45" height="2.45" fill="#090406"/><rect x="3.15" y="0.65" width="2.45" height="2.45" fill="#090406"/><rect x="1.90" y="1.90" width="2.45" height="2.45" fill="#090406"/><rect x="0.65" y="3.15" width="2.45" height="2.45" fill="#090406"/><rect x="-0.60" y="4.40" width="2.45" height="2.45" fill="#090406"/><rect x="0.65" y="4.40" width="2.45" height="2.45" fill="#090406"/><rect x="1.90" y="4.40" width="2.45" height="2.45" fill="#090406"/><rect x="3.15" y="4.40" width="2.45" height="2.45" fill="#090406"/><rect x="4.40" y="4.40" width="2.45" height="2.45" fill="#090406"/><rect x="0.00" y="0.00" width="1.25" height="1.25" fill="#ffb8d0"/><rect x="1.25" y="0.00" width="1.25" height="1.25" fill="#ffb8d0"/><rect x="2.50" y="0.00" width="1.25" height="1.25" fill="#ffb8d0"/><rect x="3.75" y="0.00" width="1.25" height="1.25" fill="#ffb8d0"/><rect x="5.00" y="0.00" width="1.25" height="1.25" fill="#ffb8d0"/><rect x="3.75" y="1.25" width="1.25" height="1.25" fill="#ffb8d0"/><rect x="2.50" y="2.50" width="1.25" height="1.25" fill="#ffb8d0"/><rect x="1.25" y="3.75" width="1.25" height="1.25" fill="#ffb8d0"/><rect x="0.00" y="5.00" width="1.25" height="1.25" fill="#ffb8d0"/><rect x="1.25" y="5.00" width="1.25" height="1.25" fill="#ffb8d0"/><rect x="2.50" y="5.00" width="1.25" height="1.25" fill="#ffb8d0"/><rect x="3.75" y="5.00" width="1.25" height="1.25" fill="#ffb8d0"/><rect x="5.00" y="5.00" width="1.25" height="1.25" fill="#ffb8d0"/></g></g><g transform="translate(-20.5 1.0)"><g class="zzz-3" shape-rendering="crispEdges"><rect x="-0.60" y="-0.60" width="2.55" height="2.55" fill="#090406"/><rect x="0.75" y="-0.60" width="2.55" height="2.55" fill="#090406"/><rect x="2.10" y="-0.60" width="2.55" height="2.55" fill="#090406"/><rect x="3.45" y="-0.60" width="2.55" height="2.55" fill="#090406"/><rect x="4.80" y="-0.60" width="2.55" height="2.55" fill="#090406"/><rect x="6.15" y="-0.60" width="2.55" height="2.55" fill="#090406"/><rect x="4.80" y="0.75" width="2.55" height="2.55" fill="#090406"/><rect x="3.45" y="2.10" width="2.55" height="2.55" fill="#090406"/><rect x="2.10" y="3.45" width="2.55" height="2.55" fill="#090406"/><rect x="0.75" y="4.80" width="2.55" height="2.55" fill="#090406"/><rect x="-0.60" y="6.15" width="2.55" height="2.55" fill="#090406"/><rect x="0.75" y="6.15" width="2.55" height="2.55" fill="#090406"/><rect x="2.10" y="6.15" width="2.55" height="2.55" fill="#090406"/><rect x="3.45" y="6.15" width="2.55" height="2.55" fill="#090406"/><rect x="4.80" y="6.15" width="2.55" height="2.55" fill="#090406"/><rect x="6.15" y="6.15" width="2.55" height="2.55" fill="#090406"/><rect x="0.00" y="0.00" width="1.35" height="1.35" fill="#c8d8ff"/><rect x="1.35" y="0.00" width="1.35" height="1.35" fill="#c8d8ff"/><rect x="2.70" y="0.00" width="1.35" height="1.35" fill="#c8d8ff"/><rect x="4.05" y="0.00" width="1.35" height="1.35" fill="#c8d8ff"/><rect x="5.40" y="0.00" width="1.35" height="1.35" fill="#c8d8ff"/><rect x="6.75" y="0.00" width="1.35" height="1.35" fill="#c8d8ff"/><rect x="5.40" y="1.35" width="1.35" height="1.35" fill="#c8d8ff"/><rect x="4.05" y="2.70" width="1.35" height="1.35" fill="#c8d8ff"/><rect x="2.70" y="4.05" width="1.35" height="1.35" fill="#c8d8ff"/><rect x="1.35" y="5.40" width="1.35" height="1.35" fill="#c8d8ff"/><rect x="0.00" y="6.75" width="1.35" height="1.35" fill="#c8d8ff"/><rect x="1.35" y="6.75" width="1.35" height="1.35" fill="#c8d8ff"/><rect x="2.70" y="6.75" width="1.35" height="1.35" fill="#c8d8ff"/><rect x="4.05" y="6.75" width="1.35" height="1.35" fill="#c8d8ff"/><rect x="5.40" y="6.75" width="1.35" height="1.35" fill="#c8d8ff"/><rect x="6.75" y="6.75" width="1.35" height="1.35" fill="#c8d8ff"/></g></g>
+      </g>
+    </svg>
+  </g>
+</svg>

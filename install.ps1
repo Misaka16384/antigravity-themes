@@ -46,10 +46,13 @@ foreach ($Name in $Targets) {
 
 $NodeCmd = Get-Command node -ErrorAction SilentlyContinue
 if ($null -eq $NodeCmd) {
-    Write-Host "[Note] 'node' was not found on PATH. Themes & seated idle pets work normally, but live working/failed pet transitions require Node.js on PATH." -ForegroundColor Yellow
+    Write-Host "[Note] 'node' was not found on PATH. Themes & seated idle pets work normally, but live 6-hook desk-pet transitions and Aux-Pane Studios require Node.js (20+) on PATH." -ForegroundColor Yellow
 } else {
-    Write-Host "[OK] Node.js detected ($($NodeCmd.Source)) — live desk-pet state hooks enabled." -ForegroundColor Cyan
+    Write-Host "[OK] Node.js detected ($($NodeCmd.Source)) — 6-hook desk pets & native Sidecar Studios enabled." -ForegroundColor Cyan
 }
 
 Write-Host ""
-Write-Host "Next step: Restart/reload Antigravity, open Settings > Appearance > Preset (or Customizations > Plugins), and select 'Mortis' or 'Agy Orbital'."
+Write-Host "Next steps:"
+Write-Host "  1. Restart/reload Antigravity."
+Write-Host "  2. Open Settings > Appearance > Preset (or Customizations > Plugins) and select 'Mortis' or 'Agy Orbital'."
+Write-Host "  3. Open Overview > Plugins > 'Mortis Studio' or 'Agy Orbital Studio' for interactive petting, live quota/CTX telemetry, and visual Theme Studio!"
